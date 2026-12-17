@@ -14,11 +14,11 @@ function desativarEstadoCarregando(elementos) {
   elementos.caixaAlerta.classList.remove('d-none');
 }
 
-async function testarConexaoComServidor(elementos) {
+async function testarConexaoComServidor(elementos, rota) {
   ativarEstadoCarregando(elementos);
 
   try {
-    const resposta = await fetch('http://127.0.0.1:5000/api/status');
+    const resposta = await fetch('http://127.0.0.1:5000/api/' + rota);
 
     if (resposta.ok === false) {
       throw new Error('Código de erro HTTP: ' + resposta.status);
@@ -55,6 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   elementos.btnVerificar.addEventListener('click', () => {
-    testarConexaoComServidor(elementos);
+    testarConexaoComServidor(elementos, 'status');
+  });
+
+  document.getElementById('btnSimularErro').addEventListener('click', () => {
+    testarConexaoComServidor(elementos, 'rota-inexistente');
   });
 });
