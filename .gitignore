@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.db
+.env
+
+# editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
