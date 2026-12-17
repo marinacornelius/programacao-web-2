@@ -65,6 +65,15 @@ $(document).ready(function () {
   $('#select-lanche, #select-entrega, .check-adicional').on('change', calcularTotal);
   $('#input-qtd').on('input change', calcularTotal);
 
+  $('#btn-mais').on('click', function () {
+    $('#input-qtd').val(lerQuantidade() + 1);
+    calcularTotal();
+  });
+  $('#btn-menos').on('click', function () {
+    $('#input-qtd').val(Math.max(1, lerQuantidade() - 1));
+    calcularTotal();
+  });
+
   $('#btn-cupom').on('click', function () {
     const codigo = $('#input-cupom').val().trim().toUpperCase();
 
