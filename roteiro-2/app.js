@@ -1,5 +1,8 @@
 $(document).ready(function () {
 
+  const CHAVE_STORAGE = 'lista_clientes';
+  let clientes = JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || [];
+
 
   function adicionarLinha(cliente) {
     const linha = `
@@ -14,6 +17,13 @@ $(document).ready(function () {
       </tr>`;
     $('#tabela-corpo').append(linha);
   }
+
+  function salvarStorage() {
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(clientes));
+  }
+
+  // monta a tabela com o que estava salvo
+  clientes.forEach(adicionarLinha);
 
   function mostrarMensagem(html, tipo) {
     const $caixa = $('#caixa-mensagem');
@@ -41,7 +51,10 @@ $(document).ready(function () {
       return;
     }
 
-    adicionarLinha({ id: Date.now(), nome: nome, email: email });
+    const cliente = { id: Date.now(), nome: nome, email: email };
+    clientes.push(cliente);
+    adicionarLinha(cliente);
+    salvarStorage();
 
     mostrarMensagem('Cliente <strong>' + nome + '</strong> (' + email + ') salvo com sucesso!', 'sucesso');
 
@@ -58,6 +71,10 @@ $(document).ready(function () {
   // delegação, porque as linhas são criadas depois
   $('#tabela-corpo').on('click', '.btn-remover', function () {
     const $linha = $(this).closest('tr');
+    const id = Number($linha.data('id'));
+
+    clientes = clientes.filter(function (c) { return c.id !== id; });
+    salvarStorage();
 
     $linha.fadeOut(300, function () {
       $(this).remove();
