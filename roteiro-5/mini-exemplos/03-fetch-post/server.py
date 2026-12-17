@@ -46,7 +46,8 @@ def cadastrar_servico():
     registro = {
         "id": novo_id,
         "nome": str(dados['nome']).strip(),
-        "preco": float(dados['preco'])
+        "preco": float(dados['preco']),
+        "categoria": dados.get('categoria', 'Geral')
     }
     servicos_cadastrados.append(registro)
     print(f"[API FLASK] Novo serviço cadastrado: {registro}")
