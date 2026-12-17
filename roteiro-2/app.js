@@ -1,5 +1,20 @@
 $(document).ready(function () {
 
+
+  function adicionarLinha(cliente) {
+    const linha = `
+      <tr data-id="${cliente.id}">
+        <td>${cliente.nome}</td>
+        <td>${cliente.email}</td>
+        <td>
+          <button type="button" class="btn btn-sm btn-outline-danger btn-remover">
+            <i class="bi bi-trash"></i> Remover
+          </button>
+        </td>
+      </tr>`;
+    $('#tabela-corpo').append(linha);
+  }
+
   function mostrarMensagem(html, tipo) {
     const $caixa = $('#caixa-mensagem');
 
@@ -26,6 +41,8 @@ $(document).ready(function () {
       return;
     }
 
+    adicionarLinha({ id: Date.now(), nome: nome, email: email });
+
     mostrarMensagem('Cliente <strong>' + nome + '</strong> (' + email + ') salvo com sucesso!', 'sucesso');
 
     // pinta o formulário de verde por um instante
@@ -33,6 +50,18 @@ $(document).ready(function () {
     setTimeout(function () {
       $('#form-cadastro').css('background-color', '');
     }, 1200);
+
+    $('#form-cadastro')[0].reset();
+    $('#input-nome').trigger('focus');
+  });
+
+  // delegação, porque as linhas são criadas depois
+  $('#tabela-corpo').on('click', '.btn-remover', function () {
+    const $linha = $(this).closest('tr');
+
+    $linha.fadeOut(300, function () {
+      $(this).remove();
+    });
   });
 
   $('#btn-toggle-ajuda').on('click', function () {
