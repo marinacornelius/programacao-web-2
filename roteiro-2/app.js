@@ -66,6 +66,7 @@ $(document).ready(function () {
 
     $('#form-cadastro')[0].reset();
     $('#input-nome').trigger('focus');
+    $('#filtro-nome').trigger('input');
   });
 
   // delegação, porque as linhas são criadas depois
@@ -83,6 +84,15 @@ $(document).ready(function () {
 
   $('#btn-toggle-ajuda').on('click', function () {
     $('#painel-ajuda').slideToggle(300);
+  });
+
+  $('#filtro-nome').on('input', function () {
+    const termo = $(this).val().toLowerCase().trim();
+
+    $('#tabela-corpo tr').each(function () {
+      const nome = $(this).find('td:first').text().toLowerCase();
+      $(this).toggle(nome.indexOf(termo) !== -1);
+    });
   });
 
 });

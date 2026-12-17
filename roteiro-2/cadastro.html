@@ -24,6 +24,7 @@
     <div id="painel-ajuda" class="alert alert-secondary" style="display: none;">
       <strong>Como usar:</strong> preencha nome e e-mail e clique em <em>Salvar Cliente</em>.
       Os dados ficam salvos no navegador (LocalStorage) e continuam na tela após recarregar a página (F5).
+      Use o campo de busca para filtrar a tabela por nome.
     </div>
 
     <div class="row g-4">
@@ -44,6 +45,12 @@
       </div>
 
       <div class="col-12 col-md-8">
+
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" id="filtro-nome" class="form-control"
+                 placeholder="Buscar por nome...">
+        </div>
 
         <div class="card shadow-sm">
           <div class="table-responsive">
