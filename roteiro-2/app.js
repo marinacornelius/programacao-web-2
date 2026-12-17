@@ -7,6 +7,7 @@ $(document).ready(function () {
     $caixa
       .removeClass('d-none alert-info alert-success alert-danger')
       .addClass(tipo === 'erro' ? 'alert-danger' : 'alert-success');
+    $caixa.hide().slideDown(400);
     $caixa.fadeOut(150).fadeIn(150).fadeOut(150).fadeIn(150);
     $caixa.css({
       'border': '2px solid ' + (tipo === 'erro' ? '#dc3545' : '#198754'),
@@ -32,6 +33,10 @@ $(document).ready(function () {
     setTimeout(function () {
       $('#form-cadastro').css('background-color', '');
     }, 1200);
+  });
+
+  $('#btn-toggle-ajuda').on('click', function () {
+    $('#painel-ajuda').slideToggle(300);
   });
 
 });
