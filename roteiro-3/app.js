@@ -38,6 +38,47 @@ $(document).ready(function () {
   $('#select-lanche, #select-entrega, .check-adicional').on('change', calcularTotal);
   $('#input-qtd').on('input change', calcularTotal);
 
+  $('#btn-finalizar').on('click', function () {
+    if ((parseFloat($('#select-lanche').val()) || 0) === 0) {
+      alert('Escolha um lanche antes de finalizar!');
+      return;
+    }
+
+    let adicionais = [];
+    $('.check-adicional:checked').each(function () {
+      adicionais.push(this.id);
+    });
+
+    const pedido = {
+      lanche: $('#select-lanche').val(),
+      qtd: lerQuantidade(),
+      entrega: $('#select-entrega').val(),
+      adicionais: adicionais
+    };
+    localStorage.setItem('rascunho_pedido', JSON.stringify(pedido));
+    alert('Pedido salvo no navegador!');
+  });
+
+  // restaura o rascunho ao abrir a página
+  const salvo = localStorage.getItem('rascunho_pedido');
+  if (salvo) {
+    let pedido = {};
+    try { pedido = JSON.parse(salvo); } catch (e) { pedido = {}; }
+
+    $('#select-lanche').val(pedido.lanche || '0');
+    // rascunho antigo, de um lanche que não existe mais
+    if ($('#select-lanche').val() === null) {
+      $('#select-lanche').val('0');
+    }
+
+    $('#input-qtd').val(pedido.qtd);
+    $('#select-entrega').val(pedido.entrega);
+
+    (pedido.adicionais || []).forEach(function (id) {
+      $('#' + id).prop('checked', true);
+    });
+  }
+
   calcularTotal();
 
 });
