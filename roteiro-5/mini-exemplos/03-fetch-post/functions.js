@@ -3,13 +3,15 @@ async function cadastrarNovoServico(
   formCadastro,
   campoNome,
   campoPreco,
+  campoCategoria,
   feedbackPost
 ) {
   evento.preventDefault();
 
   const dadosParaEnvio = {
     nome: campoNome.value.trim(),
-    preco: parseFloat(campoPreco.value)
+    preco: parseFloat(campoPreco.value),
+    categoria: campoCategoria.value
   };
 
   try {
@@ -36,6 +38,7 @@ async function cadastrarNovoServico(
     feedbackPost.innerHTML =
       '<strong>' + dadosResposta.mensagem + '</strong><br>' +
       '<small>ID gerado: #' + dadosResposta.registro.id +
+      ' | Categoria: ' + dadosResposta.registro.categoria +
       ' | Total: ' + dadosResposta.total + '</small>';
 
     formCadastro.reset();
@@ -53,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const formCadastro = document.getElementById('formCadastro');
   const campoNome = document.getElementById('campoNome');
   const campoPreco = document.getElementById('campoPreco');
+  const campoCategoria = document.getElementById('campoCategoria');
   const feedbackPost = document.getElementById('feedbackPost');
 
   formCadastro.addEventListener('submit', (evento) => {
@@ -61,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formCadastro,
       campoNome,
       campoPreco,
+      campoCategoria,
       feedbackPost
     );
   });
