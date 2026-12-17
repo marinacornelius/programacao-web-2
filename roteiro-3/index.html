@@ -79,6 +79,34 @@
           </div>
         </div>
 
+        <div class="card">
+          <div class="card-body">
+            <h2 class="h4">Tem cupom?</h2>
+
+            <div class="input-group">
+              <input type="text" class="form-control text-uppercase" id="input-cupom" placeholder="Digite o código">
+              <button type="button" class="btn btn-danger" id="btn-cupom">Aplicar</button>
+            </div>
+            <div id="msg-cupom" class="form-text"></div>
+
+            <p class="fw-bold mt-3 mb-2">Cupons disponíveis (toque para usar):</p>
+            <div class="list-group">
+              <button type="button" class="list-group-item list-group-item-action btn-cupom-chip" data-codigo="IFSC10">
+                <strong>IFSC10</strong> - 10% de desconto
+              </button>
+              <button type="button" class="list-group-item list-group-item-action btn-cupom-chip" data-codigo="EXPRESS15">
+                <strong>EXPRESS15</strong> - 15% em pedidos a partir de R$ 50,00
+              </button>
+              <button type="button" class="list-group-item list-group-item-action btn-cupom-chip" data-codigo="DOBRADINHA">
+                <strong>DOBRADINHA</strong> - 20% levando 2 ou mais lanches
+              </button>
+              <button type="button" class="list-group-item list-group-item-action btn-cupom-chip" data-codigo="FRETEZERO">
+                <strong>FRETEZERO</strong> - entrega grátis
+              </button>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div class="col-12 col-lg-5">
@@ -94,6 +122,9 @@
             </li>
             <li class="list-group-item d-flex justify-content-between">
               <span>Taxa de entrega</span> <strong id="taxa-entrega">R$ 0,00</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between text-success">
+              <span>Desconto do cupom</span> <strong id="desconto">- R$ 0,00</strong>
             </li>
           </ul>
 
