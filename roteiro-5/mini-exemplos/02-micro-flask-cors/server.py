@@ -38,7 +38,9 @@ def obter_status():
     return jsonify({
         "status": "online",
         "servidor": "Micro API Flask",
-        "cidade": "Garopaba - SC"
+        "cidade": "Garopaba - SC",
+        "versao": "1.0.0",
+        "campus": "IFSC Câmpus Garopaba"
     })
 
 if __name__ == '__main__':
