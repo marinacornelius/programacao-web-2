@@ -33,6 +33,52 @@
           </div>
         </div>
 
+        <div class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4">Turbine seu lanche</h2>
+
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input check-adicional" type="checkbox" id="add-queijo" value="4.00">
+              <label class="form-check-label" for="add-queijo">Queijo extra <span class="badge text-bg-secondary">+ R$ 4,00</span></label>
+            </div>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input check-adicional" type="checkbox" id="add-bacon" value="6.00">
+              <label class="form-check-label" for="add-bacon">Bacon <span class="badge text-bg-secondary">+ R$ 6,00</span></label>
+            </div>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input check-adicional" type="checkbox" id="add-batata" value="9.00">
+              <label class="form-check-label" for="add-batata">Batata frita <span class="badge text-bg-secondary">+ R$ 9,00</span></label>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input check-adicional" type="checkbox" id="add-bebida" value="7.00">
+              <label class="form-check-label" for="add-bebida">Bebida (lata) <span class="badge text-bg-secondary">+ R$ 7,00</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4">Quantidade e entrega</h2>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-5">
+                <label for="input-qtd" class="form-label fw-bold">Quantidade</label>
+                <div class="input-group">
+                  <input type="number" class="form-control text-center" id="input-qtd" value="1" min="1">
+                </div>
+              </div>
+              <div class="col-12 col-sm-7">
+                <label for="select-entrega" class="form-label fw-bold">Tipo de entrega</label>
+                <select class="form-select" id="select-entrega">
+                  <option value="0">Retirar no balcão - grátis</option>
+                  <option value="6.00">Entrega padrão - R$ 6,00</option>
+                  <option value="10.00">Entrega expressa - R$ 10,00</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </div>
