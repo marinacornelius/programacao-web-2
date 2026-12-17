@@ -7,7 +7,9 @@ async function consultarStatusApi(resultadoStatus) {
     resultadoStatus.innerHTML =
       '<strong>Status:</strong> ' + dados.status + '<br>' +
       '<strong>Servidor:</strong> ' + dados.servidor + '<br>' +
-      '<strong>Origem:</strong> ' + dados.cidade;
+      '<strong>Origem:</strong> ' + dados.cidade + '<br>' +
+      '<strong>Versão:</strong> ' + dados.versao + '<br>' +
+      '<strong>Câmpus:</strong> ' + dados.campus;
 
   } catch (erro) {
     resultadoStatus.className = 'alert alert-danger mb-0';
