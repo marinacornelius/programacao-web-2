@@ -1,5 +1,9 @@
 $(document).ready(function () {
 
+  function formatarMoeda(valor) {
+    return 'R$ ' + valor.toFixed(2).replace('.', ',');
+  }
+
   function lerQuantidade() {
     let qtd = parseInt($('#input-qtd').val()) || 1;
     if (qtd < 1) qtd = 1;
@@ -19,9 +23,10 @@ $(document).ready(function () {
     const subtotal = (precoLanche + somaAdicionais) * qtd;
     const totalGeral = subtotal + taxaEntrega;
 
-    $('#subtotal').text(subtotal.toFixed(2));
-    $('#taxa-entrega').text(taxaEntrega.toFixed(2));
-    $('#total-geral').text(totalGeral.toFixed(2));
+    $('#subtotal').text(formatarMoeda(subtotal));
+    $('#taxa-entrega').text(formatarMoeda(taxaEntrega));
+    $('#total-geral').text(formatarMoeda(totalGeral));
+    $('#total-mini').text(formatarMoeda(totalGeral));
 
     if (precoLanche === 0) {
       $('#nome-lanche').text('Nenhum lanche escolhido');
